@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <!-- Only this site's files run; the page only talks to the NP database for the events. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; font-src 'self'; connect-src https://dcnnaoygtxswlhctyktc.supabase.co; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https:; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https:; frame-src https:; connect-src https:; form-action 'none'; base-uri 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Events | NP App</title>
@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/landing/base.css">
     <link rel="stylesheet" href="/landing/more.css">
     <link rel="stylesheet" href="/events/events.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6693506479866779" crossorigin="anonymous"></script>
 </head>
 <body>
     <header class="top"><div class="bar stuck">

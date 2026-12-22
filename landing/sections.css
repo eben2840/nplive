@@ -35,9 +35,13 @@
         border-radius: 32px; transition: transform .45s var(--ease), box-shadow .45s; }
 .bento .tile:hover { transform: translateY(-8px) rotate(-.5deg); box-shadow: 0 30px 60px rgba(13,13,16,.16); }
 .tile p { max-width: 340px; margin-top: 12px; color: rgba(13,13,16,.7); }
-.t1 { border: 1px solid var(--line); background: var(--card); } .t2, .t3 { background: #e6e6e2; }
-.t4 { min-height: 0; padding-bottom: 170px; background: var(--ink); color: #fff; }
-.t4 p { color: rgba(255,255,255,.72); }
+.t2, .t3 { background: #e6e6e2; }
+/* The two wide tiles have an event photo behind them, under a dark wash so the words stay readable. */
+.t1, .t4 { --wash: linear-gradient(155deg, rgba(13,13,16,.92), rgba(13,13,16,.7) 50%, rgba(13,13,16,.3));
+           background: var(--ink) center / cover no-repeat; color: #fff; }
+.t1 { background-image: var(--wash), url(bg-crowd.jpg); }
+.t4 { min-height: 0; padding-bottom: 170px; background-image: var(--wash), url(bg-session.jpg); }
+.t1 p, .t4 p { color: rgba(255,255,255,.78); }
 .t4 .kicker { margin-bottom: 18px; border-color: rgba(255,255,255,.28); }
 .tile .phone { --r: -5deg; position: absolute; bottom: -190px; left: calc(50% - 108px); width: 216px;
                transition: transform .6s var(--ease); }

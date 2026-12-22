@@ -27,3 +27,8 @@
   .panel img { height: 300px; }
   .panel .text { padding: 32px 24px; }
 }
+/* Four steps: clicking a step shows its screen in the phone next to it. */
+.step[data-shot] { cursor: pointer; }
+.step.on i { background: var(--ink); color: #fff; transform: rotate(-10deg) scale(1.1); }
+#shot { transition: opacity .25s var(--ease); }
+#shot.fade { opacity: 0; }

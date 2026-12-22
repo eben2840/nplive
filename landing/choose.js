@@ -12,5 +12,15 @@
         });
       });
     });
+    // Four steps: the clicked step lights up and the phone fades to that step's screen.
+    var shot = document.getElementById('shot');
+    var steps = document.querySelectorAll('.step[data-shot]');
+    steps.forEach(function (step) {
+      step.addEventListener('click', function () {
+        steps.forEach(function (other) { other.classList.toggle('on', other === step); });
+        shot.classList.add('fade');
+        setTimeout(function () { shot.src = step.dataset.shot; shot.classList.remove('fade'); }, 250);
+      });
+    });
   });
 })();

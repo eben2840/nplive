@@ -1,0 +1,58 @@
+/* The inner pages (how it works, features, who it's for, pricing, about): page hero, image rows,
+   card grids, filter tabs, the price calculator and the top menu on phones. */
+.page-hero { padding: 160px 0 90px; border-radius: 0 0 44px 44px; background: var(--ink); color: #fff;
+             text-align: center; }
+.page-hero .kicker { border-color: rgba(255,255,255,.28); }
+.page-hero h1 { max-width: 900px; margin: 22px auto 0; }
+.page-hero .lead { max-width: 640px; margin: 22px auto 30px; color: rgba(255,255,255,.78); }
+.page-hero .stores { justify-content: center; }
+.section { padding-top: 110px; }
+.section:last-of-type { padding-bottom: 110px; }
+/* Image and text side by side, every other row mirrored. */
+.row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; align-items: center; margin-bottom: 80px; }
+@media (min-width: 900px) { .row { grid-template-columns: 1fr 1fr; gap: 70px; }
+                            .row:nth-child(even) > img { order: 2; } }
+.row > img { width: 100%; height: 460px; object-fit: cover; border-radius: 34px;
+             box-shadow: 0 30px 60px rgba(13,13,16,.12); }
+.row h2 { font-size: clamp(30px, 3.6vw, 46px); margin: 16px 0 18px; }
+.ticks { margin: 22px 0 0; padding: 0; list-style: none; }
+.ticks li { position: relative; padding: 0 0 12px 34px; color: var(--muted); }
+.ticks li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; }
+/* Cards: a grid of small white boxes, with an optional photo on top. */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card { overflow: hidden; padding: 28px; border: 1px solid var(--line); border-radius: 28px; background: var(--card);
+        transition: transform .4s var(--ease), box-shadow .4s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(13,13,16,.1); }
+.card h3 { font-size: 22px; margin-bottom: 8px; }
+.card .ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px;
+             border-radius: 14px; background: var(--paper); font-size: 22px; }
+.card.pic { padding: 0; }
+.card.pic img { display: block; width: 100%; height: 230px; object-fit: cover; }
+.card.pic div { padding: 24px 26px 28px; }
+.card a { display: inline-block; margin-top: 14px; color: var(--ink); font-weight: 700; }
+.card[hidden] { display: none; }
+/* Filter pills above the features grid. */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -24px 0 36px; }
+.filters button { padding: 11px 20px; border: 1px solid var(--line); border-radius: 99px; background: var(--card);
+                  color: var(--ink); font: 700 15px "Manrope", sans-serif; cursor: pointer; }
+.filters button.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+/* Pricing cards and the calculator. */
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.plan { padding: 36px 30px; border: 1px solid var(--line); border-radius: 32px; background: var(--card); }
+.plan.dark { background: var(--ink); color: #fff; } .plan.dark p, .plan.dark li { color: rgba(255,255,255,.75); }
+.plan b { display: block; margin: 18px 0 4px; font: 700 64px/1 "Bricolage", sans-serif; letter-spacing: -0.04em; }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 44px 32px; border-radius: 36px;
+        background: var(--card); box-shadow: 0 30px 60px rgba(13,13,16,.08); }
+@media (min-width: 900px) { .calc { grid-template-columns: 1fr 1fr; padding: 60px; } }
+.calc label { display: block; margin: 18px 0 8px; font-weight: 700; }
+.calc input { width: 100%; accent-color: var(--accent); }
+.calc output { font-weight: 700; }
+.calc .sum { padding: 30px; border-radius: 26px; background: var(--paper); }
+.calc .sum p { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.calc .sum strong { display: block; margin-top: 18px; font: 700 clamp(40px, 5vw, 60px)/1 "Bricolage", sans-serif; }
+/* Values and a photo wall for the about page. */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.wall img { width: 100%; height: 280px; object-fit: cover; border-radius: 24px; }
+.wall img:nth-child(3n+2) { transform: translateY(24px); }
+.quote { max-width: 860px; margin: 0 auto; text-align: center; font: 700 clamp(28px, 3.6vw, 44px)/1.2 "Bricolage", sans-serif;
+         letter-spacing: -0.02em; }

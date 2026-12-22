@@ -6,7 +6,7 @@
 .cluster .p2, .chip.c2, .pill.b { animation-delay: -2s; }
 .cluster .p3, .pill.c { animation-delay: -4s; }
 .ticker .track { animation: slide 26s linear infinite; }
-.reel .track { animation: slide 38s linear infinite; }
+.reel .track { animation: slide 70s linear infinite; }
 .reel:hover .track { animation-play-state: paused; }
 /* The hero comes in on load; the rest rises as it scrolls into view (landing.js adds "in"). */
 .hero .kicker, .hero h1, .hero .lead, .hero .stores { animation: rise .9s var(--ease) backwards; }

@@ -18,11 +18,15 @@
     <script src="/landing/nav.js"></script>
 </head>
 <body>
-    <header class="top"><div class="bar stuck">
-        <a class="brand" href="/"><img src="/booking/app-icon.png" alt="">NP App</a>
-        <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
-        <nav class="links"><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/who-its-for/">Who's it for</a><a href="/pricing/">Pricing</a><a href="/about/">About us</a><a class="get" href="/#get">Get the app</a></nav>
-    </div></header>
+    <header class="top">
+        <a class="notice" href="/how-it-works/#host">New: create your own event on NP App, for free →</a>
+        <div class="bar">
+            <a class="brand" href="/"><img src="/booking/app-icon.png" alt="">NP App</a>
+            <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+            <div class="menu"><nav class="links"><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/who-its-for/">Who's it for</a><a href="/pricing/">Pricing</a><a href="/about/">About us</a></nav>
+                <div class="acts"><a class="find" href="/events/">Find events</a><a class="get" href="/#get">Get the app</a></div></div>
+        </div>
+    </header>
     <main class="wrap book">
         <!-- Shown until event.js knows what this link is about; then everything appears together -->
         <p id="loading" class="loading">Loading event…</p>

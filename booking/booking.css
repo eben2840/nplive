@@ -81,7 +81,7 @@ a.store { display: block; padding: 15px; margin-bottom: 10px; border: 1px solid 
           border-radius: 99px; color: #fff; font-weight: 700; text-decoration: none;
           transition: background .3s, color .3s; }
 a.store:hover, a.store.primary { border-color: #fff; background: #fff; color: var(--ink); }
-.label.beta { margin: 24px 0 6px; color: #fff; }
+.label.android { margin: 24px 0 6px; color: #fff; }
 small { display: block; margin-top: 14px; }
 small a { color: rgba(255,255,255,.7); }
 [hidden] { display: none !important; }

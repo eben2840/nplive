@@ -47,13 +47,13 @@ details p { padding: 0 26px 26px; }
 @media (min-width: 940px) { .box { grid-template-columns: 1fr 1fr; padding: 84px 70px; } }
 .box > div { position: relative; }
 .box p { margin: 18px 0 28px; color: rgba(255,255,255,.76); }
-.beta { padding: 30px; border: 1px solid rgba(255,255,255,.18); border-radius: 28px;
-        background: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.beta p { margin: 10px 0 18px; }
-.beta a { display: block; padding: 15px; margin-top: 12px; border: 1px solid rgba(255,255,255,.35);
-          border-radius: 16px; color: #fff; font-weight: 700; text-align: center; text-decoration: none;
-          transition: transform .3s var(--ease), background .3s, color .3s; }
-.beta a:hover { background: #fff; color: var(--ink); transform: translateX(8px); }
+.download { padding: 30px; border: 1px solid rgba(255,255,255,.18); border-radius: 28px;
+            background: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.download p { margin: 10px 0 18px; }
+.download a { display: block; padding: 15px; margin-top: 12px; border: 1px solid rgba(255,255,255,.35);
+              border-radius: 16px; color: #fff; font-weight: 700; text-align: center; text-decoration: none;
+              transition: transform .3s var(--ease), background .3s, color .3s; }
+.download a:hover { background: #fff; color: var(--ink); transform: translateX(8px); }
 .foot { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between;
         padding-bottom: 44px; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }

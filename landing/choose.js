@@ -1,5 +1,5 @@
-// "Free or paid" tabs: a tab shows its panel and hides the others. Without this file the
-// first panel shows on its own.
+// "Free or paid" tabs, the four steps and the photo stack. A tab shows its panel and hides the
+// others. Without this file the first panel shows on its own.
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
     var tabs = document.querySelectorAll('.choose [role="tab"]');
@@ -22,5 +22,8 @@
         setTimeout(function () { shot.src = step.dataset.shot; shot.classList.remove('fade'); }, 250);
       });
     });
+    // Photo stack in the download box: a click sends the top photo to the back.
+    var stack = document.querySelector('.photo-stack');
+    if (stack) stack.addEventListener('click', function () { stack.prepend(stack.lastElementChild); });
   });
 })();

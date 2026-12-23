@@ -1,0 +1,6 @@
+/* The one site footer, filled in by footer.js: logo on the left, page and social links beside it. */
+.foot { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between;
+        padding-bottom: 44px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot nav a { color: var(--muted); font-weight: 700; text-decoration: none; transition: color .3s; }
+.foot nav a:hover { color: var(--ink); }

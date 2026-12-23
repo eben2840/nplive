@@ -1,4 +1,4 @@
-/* The four steps, the New Project band with photos, FAQs, the last download box, footer. */
+/* The four steps, the New Project band with photos, FAQs, the last download box. */
 .steps { padding: 110px 0; border-radius: 44px; background: var(--card); }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; align-items: center; }
 @media (min-width: 940px) { .cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 70px; } }
@@ -64,8 +64,3 @@ details p { padding: 0 26px 26px; }
 .photo-stack .box-photo:nth-last-child(2) { transform: rotate(-4deg) translate(-14px, 6px); }
 .photo-stack .box-photo:nth-last-child(3) { transform: rotate(6deg) translate(16px, 10px); }
 .photo-stack .box-photo:nth-last-child(n+4) { transform: rotate(-8deg) translate(-20px, 14px); }
-.foot { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between;
-        padding-bottom: 44px; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.foot nav a { color: var(--muted); font-weight: 700; text-decoration: none; transition: color .3s; }
-.foot nav a:hover { color: var(--ink); }

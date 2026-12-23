@@ -18,6 +18,7 @@
     SALES_CLOSED: 'Sales for this ticket have ended.',
     ACCESS_CODE_INVALID: 'Wrong access code.'
   };
+  var t = window.NPI18N.t;
   var eventId = new URLSearchParams(location.search).get('id') || '';
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(eventId)) return settle(); // no event: only the app box
   var val = function (id) { return $(id).value.trim(); };
@@ -38,7 +39,7 @@
 
   function messageOf(error) {
     var code = Object.keys(ERRORS).find(function (k) { return error.message.indexOf(k) >= 0; });
-    return code ? ERRORS[code] : 'Something went wrong. Please try again.';
+    return t(code ? ERRORS[code] : 'Something went wrong. Please try again.');
   }
 
   var token = null; // signed in only between the email code and the booking
@@ -54,13 +55,13 @@
       }, token);
       $('wb-form').hidden = $('wb-code').hidden = true;
       $('wb-done').hidden = false;
-      $('wb-done').textContent = 'You are booked! Booking ' + booking.booking_number +
-        '. Your ticket is on its way to your email.';
+      $('wb-done').textContent = t('You are booked! Booking {number}. Your ticket is on its way to your email.',
+        { number: booking.booking_number });
     } catch (error) {
       fail(messageOf(error), button);
       if (error.message.indexOf('ACCESS_CODE_INVALID') >= 0) { // back to the form to fix the code
         var again = $('wb-form').querySelector('button');
-        again.textContent = 'Reserve'; again.disabled = false;
+        again.textContent = t('Reserve'); again.disabled = false;
         $('wb-code').hidden = true; $('wb-form').hidden = false; $('wb-access').focus();
         return; // stays signed in, so no second email code is needed
       }
@@ -75,8 +76,8 @@
     try {
       await api('/auth/v1/otp', { email: val('wb-email'), create_user: true,
         data: { first_name: val('wb-first'), last_name: val('wb-last') } });
-    } catch (_) { return fail('Could not send the code. Wait a minute and try again.', button); }
-    $('wb-sent').textContent = 'Enter the 6-digit code we sent to ' + val('wb-email') + '.';
+    } catch (_) { return fail(t('Could not send the code. Wait a minute and try again.'), button); }
+    $('wb-sent').textContent = t('Enter the 6-digit code we sent to {email}.', { email: val('wb-email') });
     $('wb-form').hidden = true;
     $('wb-code').hidden = false; $('wb-otp').focus();
   });
@@ -86,7 +87,7 @@
     var button = e.submitter; button.disabled = true; fail('');
     try {
       token = (await api('/auth/v1/verify', { type: 'email', email: val('wb-email'), token: val('wb-otp') })).access_token;
-    } catch (_) { return fail('Wrong or expired code.', button); }
+    } catch (_) { return fail(t('Wrong or expired code.'), button); }
     await reserve(button);
   });
 

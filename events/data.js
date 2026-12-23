@@ -4,7 +4,8 @@
 (function () {
   var BASE = 'https://dcnnaoygtxswlhctyktc.supabase.co/rest/v1/';
   var KEY = 'sb_publishable_T-0xOKcMcfv7LaElPlf_MQ__IUyoF64';
-  var MODES = { in_person: 'In person', online: 'Online', hybrid: 'Hybrid' };
+  var t = window.NPI18N.t;
+  var MODES = { in_person: t('In person'), online: t('Online'), hybrid: t('Hybrid') };
 
   async function get(path) {
     var res = await fetch(BASE + path, { headers: { apikey: KEY } });
@@ -12,17 +13,18 @@
     return res.json();
   }
 
-  function euro(cents) { return '€' + (cents / 100).toFixed(2); }
+  var money = new Intl.NumberFormat(window.NPI18N.locale, { style: 'currency', currency: 'EUR' });
+  function euro(cents) { return money.format(cents / 100); }
 
   // "Free", one price or the range of the public tickets; "at the door" when it is paid there.
   function priceOf(types) {
-    var open = types.filter(function (t) { return !t.is_private; });
+    var open = types.filter(function (type) { return !type.is_private; });
     if (!open.length) return '';
-    var cents = open.map(function (t) { return t.gross_price_cents || 0; });
+    var cents = open.map(function (type) { return type.gross_price_cents || 0; });
     var low = Math.min.apply(null, cents), high = Math.max.apply(null, cents);
-    if (high === 0) return 'Free';
-    var range = low === high ? euro(high) : euro(low) + ' to ' + euro(high);
-    return range + (open.some(function (t) { return t.is_reserved; }) ? ' at the door' : '');
+    if (high === 0) return t('Free');
+    var range = low === high ? euro(high) : t('{low} to {high}', { low: euro(low), high: euro(high) });
+    return open.some(function (type) { return type.is_reserved; }) ? t('{price} at the door', { price: range }) : range;
   }
 
   function shape(event, types) {

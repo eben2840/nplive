@@ -24,7 +24,17 @@
                  border-radius: 99px; background: #fff; color: var(--ink); font: 700 15px "Manrope", sans-serif;
                  cursor: pointer; }
 .bar .brand { flex: none; }
-@media (max-width: 1120px) {
+/* Language switch at the end of the bar; i18n.js draws it. */
+.bar .lang { display: flex; flex: none; gap: 2px; margin-left: 12px; padding: 3px; border: 1px solid var(--line);
+             border-radius: 99px; }
+.bar .lang button { width: auto; margin: 0; padding: 7px 10px; border: 0; border-radius: 99px; background: none;
+                    color: var(--ink); font: 700 13px/1 "Manrope", sans-serif; cursor: pointer; opacity: .55; }
+.bar .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; opacity: 1; }
+/* While a translation is applied the page stays hidden, so the English text never flashes. */
+html.i18n-wait body { visibility: hidden; }
+@media (max-width: 1200px) {
+  .bar .lang { margin: 0 10px 0 auto; }
+  .bar .menu-btn { order: 1; }
   .bar .menu-btn { display: block; }
   .menu { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column;
           align-items: stretch; margin: 0; padding: 8px 22px 24px; background: #fff;

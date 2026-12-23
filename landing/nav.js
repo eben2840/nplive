@@ -21,7 +21,8 @@
     // Pricing: price × guests; NP takes nothing, so the organizer keeps all of it.
     var price = document.getElementById('price'), guests = document.getElementById('guests');
     if (!price || !guests) return;
-    var euro = function (n) { return '€' + n.toLocaleString('de-DE'); };
+    var money = new Intl.NumberFormat(window.NPI18N.locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    var euro = function (n) { return money.format(n); };
     function update() {
       var total = Number(price.value) * Number(guests.value);
       document.getElementById('price-out').textContent = euro(Number(price.value));

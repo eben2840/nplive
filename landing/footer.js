@@ -37,7 +37,8 @@
     '<p class="foot-title">Art and creativity,<br>all in one place.</p>' +
     '<h3>Stay in the know</h3><div class="foot-icons">' + SOCIAL.map(icon).join('') + '</div></div>' +
     '<nav class="foot-nav" aria-label="Footer">' + COLUMNS.map(column).join('') + '</nav></div>' +
-    '<div class="foot-bottom"><p>© ' + new Date().getFullYear() + ' New Project</p><a href="#">Back to top ↑</a></div></div>';
+    '<div class="foot-bottom"><p>© ' + new Date().getFullYear() + ' New Project</p><nav class="foot-legal" aria-label="Legal">' +
+    '<a href="/impressum/">Legal notice</a><a href="/privacy/">Privacy policy</a><a href="#">Back to top ↑</a></nav></div></div>';
 
   // Loaded with defer, so the page is parsed and the footer is already there.
   document.querySelectorAll('[data-site-footer]').forEach(function (footer) { footer.innerHTML = html; });

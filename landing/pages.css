@@ -56,3 +56,5 @@
 .wall img:nth-child(3n+2) { transform: translateY(24px); }
 .quote { max-width: 860px; margin: 0 auto; text-align: center; font: 700 clamp(28px, 3.6vw, 44px)/1.2 "Bricolage", sans-serif;
          letter-spacing: -0.02em; }
+/* Keeps a hyphenated word like check-in on one line in big headings. */
+.nobr { white-space: nowrap; }

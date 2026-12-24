@@ -8,8 +8,19 @@
   var $ = function (id) { return document.getElementById(id); };
   var val = function (id) { return $(id).value.trim(); };
   var form = $('cr-form');
-  // i18n.js leaves input fields alone, so their example texts are translated here.
-  ['cr-craft', 'cr-link'].forEach(function (id) { $(id).placeholder = t($(id).placeholder); });
+  // i18n.js leaves form fields alone, so the example text and the two lists are translated here.
+  $('cr-link').placeholder = t($('cr-link').placeholder);
+  function fill(id, names) {
+    var shown = names.map(function (name) { return [name, t(name)]; }).sort(function (a, b) {
+      return a[1].localeCompare(b[1], window.NPI18N.locale);
+    });
+    [['', t('Please choose…')]].concat(shown, [['Other', t('Other')]]).forEach(function (pair) {
+      var option = document.createElement('option');
+      option.value = pair[0]; option.textContent = pair[1]; $(id).append(option);
+    });
+  }
+  fill('cr-craft', window.NPCreativeOptions.crafts);
+  fill('cr-city', window.NPCreativeOptions.cities);
 
   function problem() {
     if (!val('cr-name') || !val('cr-craft') || !val('cr-city')) return 'Please fill in name, what you do and city.';

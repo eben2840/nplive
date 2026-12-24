@@ -4,10 +4,10 @@
 .lead-form h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 10px; }
 .lead-form > p { margin-bottom: 22px; }
 .lead-form label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
-.lead-form input, .lead-form textarea { width: 100%; padding: 14px 16px; margin-bottom: 14px;
+.lead-form input, .lead-form select, .lead-form textarea { width: 100%; padding: 14px 16px; margin-bottom: 14px;
              border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
              font: inherit; outline: 0; resize: vertical; transition: border-color .3s, box-shadow .3s; }
-.lead-form input:focus, .lead-form textarea:focus { border-color: var(--ink);
+.lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus { border-color: var(--ink);
              box-shadow: 0 8px 22px rgba(13,13,16,.08); }
 .lead-form button { width: 100%; padding: 16px; border: 0; border-radius: 99px; background: var(--ink);
              color: #fff; font: 700 16px/1 "Manrope", sans-serif; cursor: pointer;

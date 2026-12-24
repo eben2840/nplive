@@ -11,11 +11,11 @@
     <link rel="stylesheet" href="/landing/base.css"><link rel="stylesheet" href="/landing/sections.css">
     <link rel="stylesheet" href="/landing/more.css?v=4"><link rel="stylesheet" href="/landing/motion.css">
     <link rel="stylesheet" href="/landing/pages.css?v=4"><link rel="stylesheet" href="/landing/menu.css?v=4">
-    <link rel="stylesheet" href="/landing/footer.css?v=3"><link rel="stylesheet" href="/creatives/creatives.css">
+    <link rel="stylesheet" href="/landing/footer.css?v=3"><link rel="stylesheet" href="/creatives/creatives.css?v=2">
     <script src="/landing/i18n.js"></script><script src="/i18n/de.js"></script>
     <script src="/landing/landing.js"></script><script src="/landing/nav.js?v=3"></script>
     <script src="/landing/footer.js?v=3" defer></script>
-    <script src="/creatives/creatives.js" defer></script>
+    <script src="/creatives/options.js" defer></script><script src="/creatives/creatives.js?v=2" defer></script>
 </head>
 <body>
     <header class="top">
@@ -43,9 +43,9 @@
             <label for="cr-email">Email</label>
             <input id="cr-email" type="email" maxlength="200" autocomplete="email" required>
             <label for="cr-craft">What do you do?</label>
-            <input id="cr-craft" maxlength="120" placeholder="DJ, photographer, designer…" required>
+            <select id="cr-craft" required></select>
             <label for="cr-city">City</label>
-            <input id="cr-city" maxlength="120" autocomplete="address-level2" required>
+            <select id="cr-city" required></select>
             <label for="cr-link">Link to your work</label>
             <input id="cr-link" type="url" maxlength="300" placeholder="https://instagram.com/yourname">
             <label for="cr-note">Anything else? (optional)</label>

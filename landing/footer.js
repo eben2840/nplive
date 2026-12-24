@@ -2,7 +2,8 @@
 // this file, so the footer content is kept here and nowhere else.
 (function () {
   var COLUMNS = [
-    ['Events', [['/events/', 'Find events'], ['/how-it-works/', 'How it works'], ['/who-its-for/', "Who's it for"]]],
+    ['Events', [['/events/', 'Find events'], ['/how-it-works/', 'How it works'], ['/who-its-for/', "Who's it for"],
+                ['/creatives/', 'For creatives']]],
     ['For organizers', [['/how-it-works/#host', 'Host your own event'], ['/features/', 'Features'],
                         ['/check-in/', 'Check-in'], ['/pricing/', 'Pricing']]],
     ['NP App', [['/about/', 'About us'], ['https://apps.apple.com/app/id6808212163', 'Download for iPhone'],

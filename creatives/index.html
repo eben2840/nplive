@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https:; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https:; frame-src https:; connect-src https:; form-action 'none'; base-uri 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>For creatives | New Project Events &amp; Tickets</title>
+    <meta name="description" content="Creatives, join New Project: tell us what you do and we will get in touch.">
+    <link rel="icon" type="image/png" href="/booking/app-icon.png">
+    <link rel="stylesheet" href="/landing/base.css"><link rel="stylesheet" href="/landing/sections.css">
+    <link rel="stylesheet" href="/landing/more.css?v=4"><link rel="stylesheet" href="/landing/motion.css">
+    <link rel="stylesheet" href="/landing/pages.css?v=4"><link rel="stylesheet" href="/landing/menu.css?v=4">
+    <link rel="stylesheet" href="/landing/footer.css?v=3"><link rel="stylesheet" href="/creatives/creatives.css">
+    <script src="/landing/i18n.js"></script><script src="/i18n/de.js"></script>
+    <script src="/landing/landing.js"></script><script src="/landing/nav.js?v=3"></script>
+    <script src="/landing/footer.js?v=3" defer></script>
+    <script src="/creatives/creatives.js" defer></script>
+</head>
+<body>
+    <header class="top">
+        <a class="notice" href="/how-it-works/#host">New: create your own event on NP App, for free →</a>
+        <div class="bar">
+            <a class="brand" href="/"><img src="/booking/app-icon.png" alt="">NP App</a>
+            <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+            <div class="menu"><nav class="links"><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/check-in/">Check-in</a><a href="/who-its-for/">Who's it for</a><a href="/pricing/">Pricing</a><a href="/about/">About us</a></nav>
+                <div class="acts"><a class="find" href="/events/">Find events</a><a class="get" href="/#get">Get the app</a></div></div>
+        </div>
+    </header>
+
+    <section class="page-hero"><div class="wrap">
+        <span class="kicker">For creatives</span>
+        <h1>Create with New Project</h1>
+        <p class="lead">DJs, musicians, poets, photographers, designers: tell us what you do and we will get in touch.</p>
+    </div></section>
+
+    <section class="section wrap">
+        <form id="cr-form" class="lead-form" novalidate>
+            <h2>Join as a creative</h2>
+            <p>It takes a minute. We read every message.</p>
+            <label for="cr-name">Name</label>
+            <input id="cr-name" maxlength="120" autocomplete="name" required>
+            <label for="cr-email">Email</label>
+            <input id="cr-email" type="email" maxlength="200" autocomplete="email" required>
+            <label for="cr-craft">What do you do?</label>
+            <input id="cr-craft" maxlength="120" placeholder="DJ, photographer, designer…" required>
+            <label for="cr-city">City</label>
+            <input id="cr-city" maxlength="120" autocomplete="address-level2" required>
+            <label for="cr-link">Link to your work</label>
+            <input id="cr-link" type="url" maxlength="300" placeholder="https://instagram.com/yourname">
+            <label for="cr-note">Anything else? (optional)</label>
+            <textarea id="cr-note" maxlength="1000" rows="4"></textarea>
+            <p class="consent">By sending this form you agree to our <a href="/privacy/">privacy policy</a>.</p>
+            <button type="submit">Send</button>
+            <p id="cr-err" role="alert"></p>
+        </form>
+        <div id="cr-done" class="lead-form" hidden>
+            <h2>Thank you!</h2>
+            <p>We have your details and will get in touch.</p>
+        </div>
+    </section>
+
+    <footer class="site-foot" data-site-footer></footer>
+</body>
+</html>
